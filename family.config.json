@@ -1,7 +1,7 @@
 {
   "appName": "Casa da Família",
-  "place": "Sua cidade",
-  "timeZone": "Australia/Sydney",
+  "place": "Broome, WA",
+  "timeZone": "Australia/Perth",
   "currency": "AUD",
   "members": [
     { "id": "pessoa1", "name": "Pessoa 1", "email": "pessoa1@example.com", "login": true, "owner": true, "google": true, "aliases": [] },
