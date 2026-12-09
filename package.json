@@ -1,0 +1,24 @@
+{
+  "name": "agenda-familia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/dev-local.mjs",
+    "test": "node scripts/build.mjs && node scripts/test-postgres.mjs && node scripts/test-analysis.mjs",
+    "db:setup": "node --env-file=.env.local scripts/database-setup.mjs",
+    "db:import": "node --env-file=.env.local scripts/import-backup.mjs",
+    "pin": "node scripts/pin-hash.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3",
+    "@vercel/blob": "^2.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14"
+  }
+}

@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Agenda, tarefas e metas da família.">
+<title>{{APP_NAME}} · Agenda da família</title>
+<link id="siteIcon" rel="icon" type="image/svg+xml">
+<style>
+:root{--ink:#26372e;--muted:#56665b;--green:#234c3d;--paper:#f7f6f0;--line:#e4e5dc;--white:#fffefa;--soft:#e8efe7}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-weight:650}button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus,#668e75);outline-offset:2px}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:var(--hover,#32624e)}.shell{max-width:1550px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}aside{background:var(--sidebar,#edf0e7);padding:29px 19px;display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.mark{display:grid;place-items:center;background:var(--green);color:white;border-radius:12px;width:40px;height:40px;font-size:23px}.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted)}nav{display:grid;gap:7px}nav button{text-align:left;background:transparent;border-color:transparent}nav button[aria-current=true]{background:var(--selected,#dce8dc);color:var(--selected-ink,#204938)}nav span{display:inline-block;width:24px}.side-note{margin-top:auto;font-size:12px;color:var(--muted)}main{padding:30px 36px;min-width:0}.hero{position:relative;overflow:hidden;background:var(--hero,#244c3d);color:white;padding:28px 32px;border-radius:19px;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero:before,.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff32;border-radius:50%;right:-46px;top:-119px;pointer-events:none}.hero:after{right:-18px;top:-94px;width:220px;height:220px}.hero>*{position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:750}.hero h1{font:normal clamp(31px,4vw,54px)/1.08 Georgia,serif;margin:8px 0}.hero p{margin:0;color:var(--hero-text,#dce9de)}.hero button{white-space:nowrap;color:var(--green)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 22px}.stat,.panel,.goal{border:1px solid var(--line);border-radius:14px;background:var(--white)}.stat{padding:13px 16px}.stat strong{display:block;font-size:23px}.stat span,.muted{color:var(--muted)}.panel{padding:18px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}h2{font-size:21px;margin:0}h3{margin:0}.toolbar{margin:13px 0}.toolbar select, input,textarea,select{border:1px solid var(--input-border,#cbd2c7);background:white;border-radius:8px;padding:8px;min-width:0}.seg{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:var(--segment,#eff1eb)}.seg button{border:0;background:transparent}.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #0002}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}.day{min-height:175px;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}.month .day{min-height:98px}.day:nth-child(7n){border-right:0}.day.out{background:var(--outside,#f4f5ef)}.dayhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:2px}.date{font-size:12px;font-weight:750}.today .date{background:var(--today,var(--green));color:var(--today-ink,white);border-radius:6px;padding:2px 5px}.add-day{padding:1px 5px;background:transparent;border-color:transparent;font-size:16px}.event{width:100%;display:block;text-align:left;border:0;border-left:3px solid var(--accent);background:var(--tint);padding:5px 6px;margin-bottom:5px;border-radius:5px;overflow-wrap:anywhere;font-size:12px}.event:hover{filter:brightness(.96);background:var(--tint)}.event small{display:block;color:#48594d;font-weight:550}.event.done{opacity:.68}.event.done b{text-decoration:line-through}.warning{color:#932b20}.conflicts{margin:0 0 12px;padding:10px 13px;background:#fdf0e8;color:#812e22;border-radius:9px}.conflicts summary{cursor:pointer;font-weight:700}.conflicts ul{margin-bottom:0}.goal{padding:17px;margin-top:12px}.goal p{margin:7px 0}progress{width:100%;height:14px;accent-color:var(--green)}.blank{margin:10px 0;color:var(--muted)}.foot{margin:12px 0 0;color:var(--muted);font-size:12px}dialog{width:min(510px,calc(100% - 22px));max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:17px;padding:21px;color:var(--ink);background:var(--white);box-shadow:0 20px 80px #0004}dialog::backdrop{background:#16291f99}form label{display:grid;gap:4px;font-weight:650;font-size:13px}form{display:grid;gap:11px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}textarea{resize:vertical}.danger{color:#8b2c22}.form-error{color:#8b2c22;margin:0}.notice{padding:10px 13px;background:var(--soft);border-radius:9px;margin:12px 0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:1100px){.shell{grid-template-columns:175px minmax(0,1fr)}main{padding:23px 20px}.day{padding:4px}}
+@media(max-width:830px){.shell{display:block}aside{padding:12px 15px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap}.side-note{display:none}main{padding:14px}.hero{padding:21px}.panel{padding:12px}}
+@media(max-width:600px){.hero{align-items:flex-start;flex-direction:column;gap:12px}.stats{gap:5px}.stat{padding:8px;font-size:11px}.stat strong{font-size:17px}.grid:not(.month){display:block}.grid:not(.month) .day{min-height:0;border-right:0;padding:7px}.grid:not(.month) .event{font-size:13px}.month .day{min-height:70px;padding:2px}.month .event{font-size:10px;padding:3px 2px;border-left-width:2px}.month .event small{display:none}.month .date{font-size:10px}.month .add-day{padding:0 2px}.toolbar select{flex:1}.pair{gap:6px}}
+.stat-link{padding:2px 0;border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:inherit}.pending-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.pending-list li{display:grid;gap:4px}.pending-list .event{font-size:14px;margin:0;padding:8px 10px}
+.goal-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.goal-stage{--stage-ink:#234c3d;--stage-tint:#eff5ee;--stage-track:#dce8da;display:grid;gap:8px;padding:15px;border:1px solid var(--stage-track);border-radius:12px;background:var(--stage-tint);color:var(--stage-ink)}
+.goal-stage.lawyer{--stage-ink:#66491f;--stage-tint:#faf4e8;--stage-track:#ecdfc4}
+.goal-stage.waiting{--stage-ink:#4f6055;--stage-tint:#f5f6f1;--stage-track:#e2e6dc}
+.goal-stage .stage-label{margin:0;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.goal-stage .stage-percent{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.goal-stage p{margin:0}
+.goal-stage progress{appearance:none;display:block;height:12px;border:0;border-radius:999px;background:var(--stage-track);color:var(--stage-ink);accent-color:var(--stage-ink)}
+.goal-stage progress::-webkit-progress-bar{background:var(--stage-track);border-radius:999px}
+.goal-stage progress::-webkit-progress-value{background:var(--stage-ink);border-radius:999px}
+.goal-stage progress::-moz-progress-bar{background:var(--stage-ink);border-radius:999px}
+:root[data-theme="sunset"],.theme-choice[data-theme-choice="sunset"]{--paper:#F8F0E4;--green:#963F2D;--today:#F5C7AA;--white:#FFFDF8;--sidebar:#F1E1D2;--soft:#F1DDCF;--line:#E5D3C4;--ink:#322820;--muted:#69594D;--focus:#B27A69;--hover:#7E3425;--hero-text:#FFE8DC}
+:root[data-theme="beach"],.theme-choice[data-theme-choice="beach"]{--paper:#F1F8F8;--green:#175561;--today:#BCE9E2;--white:#FCFFFF;--sidebar:#E0F0EE;--soft:#D4EEEB;--line:#CCDFDE;--ink:#23383B;--muted:#4C6566;--focus:#518A90;--hover:#124650;--hero-text:#D9F4F1}
+:root[data-theme="garden"],.theme-choice[data-theme-choice="garden"]{--paper:#F7F7EE;--green:#365B49;--today:#CFE2D0;--white:#FFFFFA;--sidebar:#E9EFE4;--soft:#E3ECDD;--line:#D9E1D4;--ink:#27382E;--muted:#526257;--focus:#658874;--hover:#294737;--hero-text:#E1F1E3}
+:root[data-theme="sela"],.theme-choice[data-theme-choice="sela"]{--paper:#4A2C1D;--green:#4A2C1D;--today:#E8A526;--white:#EFE2CF;--sidebar:#EFE2CF;--soft:#E4D1B7;--line:#C7AE93;--ink:#35251D;--muted:#655247;--focus:#A36B20;--hover:#68402B;--hero-text:#EFE2CF;--outside:#E5D5BF;--segment:#E4D1B7}
+:root[data-theme="poda"],.theme-choice[data-theme-choice="poda"]{--paper:#FAF6EF;--green:#3E7B4F;--today:#F29A38;--white:#FFFDF8;--sidebar:#E3EEE2;--soft:#E4EEE3;--line:#CFDDCF;--ink:#203D2B;--muted:#4E6553;--focus:#3E7B4F;--hover:#315F3E;--hero-text:#F7F7E9}
+:root[data-theme="cavalete"],.theme-choice[data-theme-choice="cavalete"]{--paper:#E7E3DC;--green:#14213D;--today:#7A1F2B;--white:#F7F5F1;--sidebar:#DEDAD4;--soft:#DADDE3;--line:#C8C3BE;--ink:#17233A;--muted:#515B69;--focus:#7A1F2B;--hover:#263A5F;--hero-text:#F2EEE9;--theme-today-ink:#FFFFFF}
+:root[data-theme]{--hero:var(--green);--today-ink:var(--theme-today-ink,var(--ink));--selected:var(--soft);--selected-ink:var(--green);--segment:var(--sidebar);--outside:var(--paper);--input-border:var(--line)}
+.theme-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin:14px 0}
+.theme-choice{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:9px;text-align:left;padding:12px;background:var(--paper);color:var(--ink);border-color:var(--line)}
+.theme-choice[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px}
+.mark svg{width:25px;height:25px}.theme-swatches{grid-column:2;display:flex;gap:5px}.theme-swatches i{width:20px;height:20px;border:1px solid #0002;border-radius:50%;background:var(--paper)}.theme-swatches i:nth-child(2){background:var(--green)}.theme-swatches i:nth-child(3){background:var(--today)}
+.settings-nav summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:9px 13px;border-radius:9px;font-weight:650;gap:0}
+.settings-nav summary::-webkit-details-marker{display:none}
+.settings-nav summary:hover{background:var(--soft)}
+.settings-nav summary:focus-visible{outline:3px solid var(--focus,#668e75);outline-offset:2px}
+.settings-chevron{width:14px;height:14px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.5;flex-shrink:0}
+.settings-nav[open] .settings-chevron{transform:rotate(180deg)}
+.settings-submenu{display:grid;gap:3px;padding:6px 0 0 26px}
+.settings-submenu button{display:flex;align-items:center;gap:10px;width:100%;font-size:13px;font-weight:500}
+.settings-submenu button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+@media(max-width:830px){.settings-nav{flex-basis:100%;max-width:260px}}
+.fin-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.fin-card{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--white);display:grid;gap:7px}.fin-card>span{font-size:12px;color:var(--muted)}.fin-card>strong{font-size:23px;color:var(--green)}.fin-card small{color:var(--muted);font-size:11px}.fin-actions{margin:14px 0}.fin-warning p{margin:6px 0;font-size:13px}.fin-warning{border-left:4px solid var(--green)}.fin-toolbar{margin:20px 0 12px}.fin-toolbar h3{margin:0;font-size:16px}.fin-toolbar label{font-size:12px}.fin-toolbar input,.fin-toolbar select{margin:4px 0 0;padding:8px}.fin-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:14px 0}.fin-income-dot{color:#24634d}.fin-expense-dot{color:#974632}.fin-reserve-dot{color:#7255a1}.fin-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:26px}.fin-day{border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0;min-height:145px;background:var(--white);display:flex;flex-direction:column}.fin-today{outline:2px solid var(--green);background:var(--today,var(--soft))}.fin-day-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:9px}.fin-day-head button{padding:0 6px}.fin-event{display:grid;width:100%;gap:4px;margin:0 0 5px;padding:8px 6px;text-align:left;border:0;border-left:3px solid currentColor;border-radius:6px;font-size:11px;overflow-wrap:anywhere}.fin-event strong{font-size:12px}.fin-income{background:#e6f1e8;color:#23563f}.fin-expense{background:#f8eae2;color:#83412f}.fin-reserve{background:#eee8f7;color:#604987}.fin-release{background:#eee8f7;color:#604987}.fin-complete{opacity:.8}.fin-day-balance{font-size:10px;margin:auto 0 0;padding-top:12px;color:var(--muted)}.fin-day-balance span{font-weight:650}.fin-table-wrap{overflow-x:auto}.fin-table{border-collapse:collapse;width:100%;font-size:13px;margin:15px 0 25px}.fin-table th,.fin-table td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px;vertical-align:top}.fin-table td small{display:block;color:var(--muted);margin-top:5px}.fin-table th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.fin-table button{font-size:12px}.fin-table .fin-link{padding:0;background:transparent;border:0;font-weight:650;text-align:left;text-decoration:underline;text-underline-offset:3px}.fin-date-row{background:var(--soft)}.fin-badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--muted);margin:4px}.fin-rules{border:1px solid var(--line);border-radius:12px;padding:15px;margin:20px 0}.fin-rules summary{cursor:pointer;font-weight:650}.fin-rules>p{font-size:12px;color:var(--muted)}.fin-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.fin-goal{border:1px solid var(--line);border-radius:12px;padding:16px}.fin-goal button{margin-top:10px}.fin-check{display:flex;align-items:center;gap:10px;margin:12px 0}.fin-check input{width:auto;margin:0}#finFields textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:10px}#finFields p{font-size:13px;color:var(--muted)}#financeEditor{width:min(650px,95vw)}
+@media(max-width:1100px){.fin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.fin-cards{gap:7px}.fin-card{padding:12px}.fin-card>strong{font-size:18px}.fin-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-day{min-height:160px}.fin-toolbar{align-items:flex-start;gap:15px}.fin-table{min-width:610px}.fin-toolbar input{max-width:155px}}
+.fin-calendar-scroll{overflow-x:auto}.fin-calendar{min-width:770px}.fin-weekday{text-align:center;font-weight:650;color:var(--muted);font-size:12px;padding:5px}.fin-pad{background:var(--paper);opacity:.5}@media(max-width:1100px){.fin-calendar{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.fin-week-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.fin-week-review{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.fin-week-review h4{margin:0;font-size:17px}.fin-week-review dl{font-size:13px}.fin-week-review dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.fin-week-review dd{margin:0;font-weight:650}.fin-week-total{color:var(--green);font-size:16px}.fin-week-review ul{list-style:none;padding:0}.fin-week-review li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:12px}.fin-week-review summary,.fin-estimate-list summary{cursor:pointer;font-weight:650}.fin-missing{padding-left:20px}.fin-missing .fin-link{padding:0;border:0;background:transparent;text-decoration:underline}.fin-warning h3{margin:12px 0;font-size:18px}@media(max-width:650px){.fin-week-reviews{grid-template-columns:1fr}}
+
+/* Modern interface */
+:root,:root[data-theme="modern"],.theme-choice[data-theme-choice="modern"]{
+ --ink:#142b43;--muted:#526579;--green:#245ce5;--paper:#f3f6fa;--line:#dce4ee;--white:#fff;
+ --soft:#eaf0fc;--sidebar:#122b43;--focus:#245ce5;--hover:#1949bc;--hero:#f3f6fa;
+ --today:#e2ebff;--today-ink:#184cae;--hero-text:#526579;--outside:#edf2f7;
+ --selected:#245394;--selected-ink:#fff;--segment:#e7edf5;--input-border:#c5d1df;
+ --nav-ink:#eaf3ff;--nav-muted:#b9cce0;--radius:14px
+}
+html{scrollbar-color:#91a3b9 var(--paper);scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+::selection{background:#c7dcff;color:#122b43}
+input,textarea{caret-color:var(--green)}
+a{color:var(--green);text-underline-offset:4px}
+button,input,select,textarea{border-radius:9px}
+button{min-height:44px;font-size:14px;font-weight:650;padding:10px 15px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+input,select{min-height:44px}
+h1,h2,h3,h4{text-wrap:balance;letter-spacing:-.025em}
+h2{font-size:23px;line-height:1.25}
+h3{font-size:20px;line-height:1.3}
+p{max-width:75ch}
+small,.foot{font-size:13px}
+.shell{max-width:1720px;grid-template-columns:228px minmax(0,1fr)}
+.shell>aside{background:#122b43;color:var(--nav-ink);padding:30px 16px;gap:36px;border:0;position:sticky;top:0;height:100dvh;overflow-y:auto}
+.brand{padding:0 10px;align-items:center;gap:12px;font-size:22px;letter-spacing:-.025em;line-height:1.08}
+.brand small{font-size:11px;line-height:1.5;color:var(--nav-muted);margin-top:7px;font-weight:500;letter-spacing:0}
+.mark{width:34px;height:38px;flex-shrink:0;border-radius:0;background:transparent;color:#fff}
+.mark svg{width:32px;height:32px}
+nav{gap:6px}
+nav button{display:flex;align-items:center;gap:12px;color:var(--nav-ink);font-size:14px;line-height:1.25;min-height:48px;font-weight:500;padding:12px}
+nav button svg,nav summary svg{width:21px;height:21px;flex-shrink:0}
+nav button:hover,.settings-nav summary:hover{background:#1e405f}
+nav button[aria-current=true]{background:#245394;color:white;font-weight:700}
+nav button:focus-visible,nav summary:focus-visible{outline-color:#a4c9ff}
+.settings-nav{margin-top:16px;border-top:1px solid #42607d;padding-top:16px}
+.settings-nav summary{font-size:14px;color:var(--nav-ink);min-height:48px;padding:12px}
+.settings-nav summary>span{font-size:18px}
+.settings-submenu{padding:5px 0 0 20px}
+.settings-submenu button{font-size:13px}
+.side-note{padding:0 12px;color:var(--nav-muted);font-size:12px;line-height:1.7}
+main{padding:34px 32px 64px;max-width:1492px;width:100%}
+.hero{background:transparent;color:var(--ink);padding:0;margin-bottom:28px;border-radius:0;overflow:visible}
+.hero:before,.hero:after{display:none}
+.hero h1{font-family:inherit;font-weight:750;font-size:clamp(30px,3.2vw,44px);line-height:1.15;margin:0 0 10px;letter-spacing:-.035em}
+.hero p{color:var(--muted);font-size:16px;margin:0;line-height:1.5}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 24px;gap:16px}
+.stat{padding:18px 22px}
+.stat strong{font-size:28px;line-height:1.2;margin-bottom:5px}
+.stat span{font-size:14px}
+.panel{padding:24px;border-radius:var(--radius)}
+.panel>.row:first-child{margin-bottom:18px}
+.panel>.row:first-child p{font-size:14px;color:var(--muted);margin:6px 0 0}
+#financeiro,#metas{border:0;background:transparent;padding:0;border-radius:0}
+#financeiro>[role=tablist]{border-bottom:1px solid var(--line);gap:28px;margin:20px 0 24px}
+#financeiro>[role=tablist] button{border:0;background:transparent;border-radius:0;padding:12px 2px;min-height:48px;color:var(--muted);font-size:16px}
+#financeiro>[role=tablist] button[aria-selected=true]{color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+.fin-actions{gap:8px;margin:0 0 20px}
+.fin-toolbar{margin:20px 0;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.fin-toolbar h3{font-size:17px;margin-left:8px}
+.fin-toolbar label{font-size:12px;color:var(--muted)}
+.fin-toolbar input,.fin-toolbar select{font-size:14px;background:var(--white)}
+.fin-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);margin:20px 0 24px;overflow:hidden}
+.fin-card{border:0;border-radius:0;padding:22px 20px;gap:10px;align-content:start;min-width:0}
+.fin-card+.fin-card{border-left:1px solid var(--line)}
+.fin-card>span{font-size:13px;color:var(--muted);font-weight:600}
+.fin-card>strong{font-size:clamp(21px,1.9vw,29px);color:var(--ink);letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
+.fin-card small{font-size:12px;color:var(--muted);line-height:1.5}
+.fin-overview-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:24px;align-items:start;margin-bottom:28px}
+.fin-upcoming-panel,.fin-income-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.fin-upcoming-panel>.row{margin-bottom:20px}
+.fin-upcoming-panel a{font-size:13px;white-space:nowrap}
+.payment-day{margin-top:20px}
+.payment-day h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:#edf2f9;color:#374d66;padding:8px 12px;margin:0;border-radius:5px}
+.payment-day ul{list-style:none;margin:4px 0 0;padding:0}
+.payment-day li+li{border-top:1px solid var(--line)}
+.payment-row{border:0;background:transparent;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:14px 8px;border-radius:5px}
+.payment-row:hover{background:var(--soft)}
+.payment-name{font-size:15px;font-weight:650}
+.payment-name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.payment-amount{font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
+.payment-amount small{display:block;font-size:11px;color:#23549d;font-weight:500;margin-top:5px}
+.fin-income-panel h3{margin-bottom:24px}
+.income-person{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.income-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--green);font-size:14px;font-weight:700}
+.income-person strong{display:block;font-size:15px}
+.income-person small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.income-person b{grid-column:2;font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.fin-warning{padding:0;border:0;margin:0 0 28px;background:transparent}
+.fin-warning>h3{margin:24px 0 12px;font-size:20px}
+.fin-warning>p{font-size:14px;color:var(--muted)}
+.fin-missing{font-size:14px;background:var(--white);border:1px solid var(--line);padding:16px 20px 16px 36px;border-radius:12px;margin:0}
+.fin-missing li{margin:5px 0}
+.fin-missing .fin-link{min-height:32px;color:var(--green);font-weight:600}
+.fin-week-reviews{gap:24px;margin:0 0 12px}
+.fin-week-review{padding:22px}
+.fin-week-review h4{font-size:18px;line-height:1.4}
+.fin-week-review>p{font-size:13px;color:var(--muted);margin:8px 0 16px}
+.fin-week-review dl{font-size:14px}
+.fin-week-review dl div{padding:10px 0}
+.fin-week-total{font-size:16px;color:var(--ink)}
+.fin-week-review li{font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fin-week-review summary,.fin-estimate-list summary{padding:10px 0;min-height:44px;font-size:14px;color:var(--green)}
+.fin-estimate-list p{font-size:14px;color:var(--muted)}
+.fin-calendar-section{border-top:1px solid var(--line);margin:24px 0}
+.fin-calendar-section>summary{font-size:20px;font-weight:700;letter-spacing:-.025em;padding:20px 0;cursor:pointer}
+.fin-legend{font-size:12px;margin:16px 0}
+.fin-calendar{gap:8px;min-width:800px}
+.fin-day{border-radius:10px;padding:10px;min-height:170px}
+.fin-day-head{font-size:12px}
+.fin-event{border-left-width:1px;font-size:12px;padding:9px 7px}
+.fin-event strong{font-size:14px}
+.fin-day-balance{font-size:11px}
+.fin-table-wrap{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:18px 0 28px}
+.fin-table{margin:0;font-size:14px;line-height:1.5;min-width:660px}
+.fin-table th,.fin-table td{padding:14px 16px}
+.fin-table th{font-size:11px;letter-spacing:.04em;background:#edf2f9;color:#455b73}
+.fin-table tr:last-child td{border-bottom:0}
+.fin-table button{font-size:14px}
+.fin-table td small{font-size:12px;max-width:44ch}
+.fin-table tbody tr:hover{background:var(--soft)}
+.fin-table .fin-date-row{background:#f0f4fb}
+.fin-badge{font-size:11px;padding:3px 6px}
+.fin-rules{border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0;margin:20px 0}
+.fin-rules>summary{font-size:16px;min-height:44px}
+.fin-rules>p{font-size:14px;color:var(--muted)}
+#goals{display:grid;gap:24px}
+.goal{border-radius:var(--radius);padding:28px;margin:0}
+.goal h3{font-size:23px}
+.goal p{font-size:14px}
+.goal-stage{--stage-ink:#142b43;--stage-tint:#f4f8ff;--stage-track:#dde6f3;gap:12px;padding:22px;border:0;border-radius:12px}
+.goal-stage.lawyer{--stage-ink:#4f3975;--stage-tint:#f5f1fa;--stage-track:#e4dbef}
+.goal-stage.waiting{--stage-ink:#526579;--stage-tint:#f3f6fa;--stage-track:#dce4ee}
+.goal-stage .stage-label{font-size:13px;text-transform:none;letter-spacing:0}
+.goal-stage .stage-percent{font-size:32px;letter-spacing:-.035em}
+.goal-stage progress{height:12px;color:#287a65;accent-color:#287a65}
+.goal-stage progress::-webkit-progress-value{background:#287a65}
+.goal-stage progress::-moz-progress-bar{background:#287a65}
+.goal>.goal-stage:first-of-type{background:#edf8f4;margin:24px 0;padding:26px}
+.goal>.goal-stage:first-of-type .stage-percent{font-size:44px}
+.goal-stages{margin:20px 0;gap:20px}
+.goal>.notice{padding:20px;background:var(--soft);font-size:14px}
+progress{accent-color:#287a65}
+.stat strong,.fin-card strong,.payment-amount,.income-person b,.fin-table,.goal-stage,.fin-week-review dd{font-variant-numeric:tabular-nums}
+.toolbar{margin:18px 0}
+.seg{border-radius:9px;background:var(--segment)}
+.day{padding:8px;min-height:185px}
+.event{border-left-width:1px;padding:7px 8px;font-size:13px}
+.event small{font-size:11px}
+.today .date{background:var(--today);color:var(--today-ink)}
+dialog{border-radius:16px;padding:26px;box-shadow:0 18px 70px #122b4333}
+dialog::backdrop{background:#122b4380}
+form label{font-size:14px}
+#finFields p{font-size:14px}
+.notice{border-radius:10px}
+.foot{font-size:13px}
+.theme-choice{margin:0}
+.theme-choice svg{width:22px;height:22px}
+.settings-submenu form button{font-size:12px;color:var(--nav-ink);text-align:left}
+@media(min-width:1500px){main{padding:40px 48px 72px}.fin-card{padding:24px}}
+@media(max-width:1150px) and (min-width:831px){
+ .shell{grid-template-columns:190px minmax(0,1fr)}
+ .brand{font-size:19px;padding:0 6px}
+ nav button{font-size:13px;gap:9px}
+ main{padding:28px 24px 50px}
+ .fin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin-card:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+ .fin-card:nth-child(4){border-top:1px solid var(--line)}
+ .fin-overview-layout{grid-template-columns:minmax(0,1fr)}
+ .fin-income-panel{display:block}
+ .income-person{grid-template-columns:36px minmax(0,1fr) auto}
+ .income-person b{grid-column:auto;font-size:20px}
+}
+@media(max-width:830px){
+ .shell{display:block}
+ .shell>aside{height:auto;position:relative;padding:16px 20px;gap:18px;overflow:visible}
+ .brand{font-size:21px;padding:0}
+ .brand small{display:none}
+ nav{display:flex;flex-wrap:wrap;gap:6px}
+ nav>button{gap:7px;font-size:13px;min-height:44px}
+ nav button svg{width:19px;height:19px}
+ .settings-nav{flex-basis:100%;max-width:none;margin:8px 0 0;padding:8px 0 0}
+ .settings-nav summary{min-height:40px}
+ .settings-submenu{display:flex;flex-wrap:wrap;padding:0}
+ .settings-submenu button{width:auto}
+ main{padding:26px 20px 48px}
+ .hero{margin-bottom:24px}
+ .fin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin-card:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+ .fin-card:nth-child(4){border-top:1px solid var(--line)}
+ .fin-overview-layout{grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr);gap:16px}
+ .fin-upcoming-panel,.fin-income-panel{padding:18px}
+ .fin-week-reviews{gap:16px}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .shell>aside{padding:16px 12px 10px;gap:14px}
+ .brand{padding:0 6px;font-size:20px}
+ .mark svg{width:28px;height:28px}
+ nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;align-items:flex-start}
+ nav>button{flex:0 0 auto;flex-direction:column;gap:6px;font-size:11px;min-width:72px;padding:10px 8px}
+ .settings-nav{flex:0 0 auto;max-width:180px;margin:0;padding:0;border:0}
+ .settings-nav summary{font-size:11px;min-height:64px;padding:10px 8px}
+ .settings-submenu{display:grid}
+ .settings-submenu button{font-size:12px}
+ main{padding:24px 14px 40px}
+ .hero h1{font-size:31px;letter-spacing:-.03em}
+ .hero p{font-size:14px}
+ .stats{gap:12px}
+ .stat{padding:16px}
+ .stat strong{font-size:25px}
+ .stat span{font-size:13px}
+ .panel{padding:18px}
+ #financeiro>.row:first-child{align-items:flex-start;gap:14px}
+ #financeiro>.row:first-child h2{font-size:20px}
+ #finOpening{font-size:12px;padding:8px 10px}
+ #financeiro>[role=tablist]{gap:20px}
+ #financeiro>[role=tablist] button{font-size:14px}
+ .fin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .fin-actions button{padding:10px 8px;font-size:13px}
+ .fin-toolbar>.row{width:100%}
+ .fin-toolbar label{flex:1;min-width:0}
+ .fin-toolbar input,.fin-toolbar select{width:100%;max-width:100%}
+ .fin-toolbar h3{font-size:14px;margin-left:0}
+ .fin-cards{margin:16px 0 20px}
+ .fin-card{padding:16px 12px;gap:8px}
+ .fin-card>strong{font-size:20px}
+ .fin-card>span{font-size:12px}
+ .fin-card small{font-size:11px}
+ .fin-overview-layout{grid-template-columns:1fr;gap:20px}
+ .fin-upcoming-panel,.fin-income-panel{padding:18px}
+ .fin-upcoming-panel h3,.fin-income-panel h3{font-size:20px}
+ .income-person{grid-template-columns:32px minmax(0,1fr) auto}
+ .income-person b{grid-column:auto;font-size:18px}
+ .income-person small{font-size:11px}
+ .income-avatar{width:32px;height:32px}
+ .fin-week-reviews{grid-template-columns:1fr;gap:16px}
+ .fin-week-review{padding:18px}
+ .goal{padding:20px}
+ .goal h3{font-size:22px}
+ .goal-stages{grid-template-columns:1fr}
+ .goal-stage{padding:18px}
+ .goal>.goal-stage:first-of-type{padding:20px}
+ .goal>.goal-stage:first-of-type .stage-percent{font-size:36px}
+ .goal>.primary{width:100%}
+ .fin-rules>summary{font-size:14px}
+ .fin-table-wrap{margin-bottom:24px}
+ dialog{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active:not(:disabled){transform:none}}
+
+:root[data-theme="sela"] main{background:var(--white)}
+.fin-calendar-section>h3{padding:20px 0 0;margin:0}.fin-warning>h3:first-child{margin-top:8px}.fin-rules>.fin-overview-layout{margin-top:20px}
+
+.fin-calendar-header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:20px}.fin-calendar-title h3{margin:0}.fin-calendar-title .fin-legend{margin:12px 0 16px}.fin-calendar-header .fin-calendar-actions{margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap}.fin-calendar-actions button{white-space:nowrap}@media(max-width:600px){.fin-calendar-header{gap:8px}.fin-calendar-header .fin-calendar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-bottom:18px}.fin-calendar-title{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell"><aside><div class="brand"><span class="mark" id="brandMark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3Z"/></svg></span><div>{{APP_NAME}}<small>Organizador da família</small></div></div>
+<nav aria-label="Seções">
+<button data-tab="agenda" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>Agenda</button>
+<button data-tab="financeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-14 6h4"/></svg>Financeiro</button>
+<button data-tab="metas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 8-8"/></svg>Metas</button>
+<button data-tab="ideias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-6 3h6M8 14a7 7 0 1 1 8 0l-1 3H9Z"/></svg>Ideias para o futuro</button>
+<button data-tab="wishes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8H8a3 3 0 1 1 3-3Zm0 0h4a3 3 0 1 0-3-3Z"/></svg>Wish de presentes</button>
+<button data-tab="receipts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z"/><path d="M14 3v5h5M8 12h8m-8 4h8"/></svg>Notas fiscais</button>
+<details class="settings-nav" id="settingsNav">
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></svg>Configurações<svg class="settings-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+<div class="settings-submenu">
+<form id="googleConnect" method="post" action="/api/google/connect" hidden></form>
+<button data-tab="temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r=".7"/><circle cx="10" cy="7" r=".7"/><circle cx="15" cy="7" r=".7"/><circle cx="18" cy="11" r=".7"/></svg>Temas</button>
+<button data-tab="dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Dados</button>
+</div></details></nav>
+<div class="side-note"><b>{{PLACE}}</b><br>Horário local</div></aside>
+<main>
+<header class="hero"><div><h1>Agenda da família</h1><p>Horários, tarefas e planos da casa em um só lugar.</p></div></header>
+<div id="cloudMessage" class="notice" role="status">Carregando a agenda da família… <button type="button" id="retryCloud">Tentar novamente</button></div><div id="pendingCloud" class="notice" hidden><strong>Há uma alteração aguardando salvamento.</strong><p id="pendingReason"></p><button type="button" id="retrySave">Tentar salvar</button> <button type="button" id="exportDraft">Exportar alteração</button> <button type="button" id="discardDraft">Descartar alteração pendente</button></div><p id="googleStatus" role="status"></p><button type="button" id="googleNew" hidden>Novo compromisso no Google Agenda</button>
+<dialog id="googleDialog"><form id="googleForm"><h2>Compromisso no Google Agenda</h2><label>Agenda<select name="profile"></select></label><label>Título<input name="title" required maxlength="1024"></label><div class="pair"><label>Data de início<input type="date" name="startDate" required></label><label>Data de término<input type="date" name="endDate" required></label></div><div class="pair"><label>Hora de início<input type="time" name="startTime"></label><label>Hora de término<input type="time" name="endTime"></label></div><p>Para um compromisso de dia inteiro, deixe os dois horários em branco.</p><p id="googleError" role="alert"></p><button id="googleSave">Salvar no Google Agenda</button> <button id="googleClose" type="button">Fechar</button></form></dialog><div class="stats" id="stats"></div><div id="notice" class="notice" role="status" hidden></div>
+<section id="agenda" class="panel" aria-label="Calendário">
+<div class="row spread"><h2 id="period"></h2><button id="newItem">＋ Novo item</button><div class="seg" aria-label="Visualização"><button data-mode="week" aria-pressed="true">Semana</button><button data-mode="month" aria-pressed="false">Mês</button></div></div>
+<div class="row spread toolbar"><div class="row"><button id="prev" aria-label="Período anterior">‹</button><button id="now">Hoje</button><button id="next" aria-label="Próximo período">›</button></div><div class="row"><select id="person" aria-label="Filtrar por pessoa"></select><select id="category" aria-label="Filtrar por categoria"></select></div></div>
+<div id="conflicts"></div><div id="calendar" class="grid"></div><p class="foot">Toque em um item para editar ou concluir. Use + no dia para adicionar à agenda.</p>
+</section>
+<section id="financeiro" class="panel" hidden aria-label="Planejamento financeiro">
+<div class="row spread"><div><h2>Contas da família</h2></div><button type="button" id="finOpening">Saldo inicial e reservas</button></div>
+<div class="row" role="tablist" aria-label="Área financeira"><button id="finAccountsTab" role="tab" aria-selected="true">Contas e calendário</button><button id="finAnalysisTab" role="tab" aria-selected="false">Análise de gastos</button></div>
+<div id="finAnalysis" hidden></div>
+<div id="finAccounts">
+<div class="row spread fin-toolbar"><div class="row"><button type="button" id="finPrev" aria-label="Período financeiro anterior">‹</button><button type="button" id="finToday">Hoje</button><button type="button" id="finNext" aria-label="Próximo período financeiro">›</button><h3 id="finPeriod"></h3></div><div class="row"><label>Data de referência<input type="date" id="finStart"></label><label>Visualização<select id="finMode"><option value="fortnight">14 dias</option><option value="month">Mês</option></select></label></div></div>
+<div id="finWarnings" class="fin-warning"></div>
+<section class="fin-calendar-section" aria-labelledby="finCalendarHeading"><div class="fin-calendar-header"><div class="fin-calendar-title"><h3 id="finCalendarHeading">Calendário financeiro</h3><div class="fin-legend"><span class="fin-income-dot">● Receitas</span><span class="fin-expense-dot">● Despesas</span><span class="fin-reserve-dot">● Reservas</span><span>✓ Ocorrência confirmada</span></div></div><div class="row fin-actions fin-calendar-actions" role="group" aria-label="Adicionar movimento financeiro"><button type="button" class="primary" data-fin-new="income">＋ Receita</button><button type="button" data-fin-new="expense">＋ Despesa</button><button type="button" data-fin-new="reserve">＋ Reserva</button><button type="button" data-fin-new="release">Liberar reserva</button></div></div>
+<div class="fin-calendar-scroll"><div id="finCalendar" class="fin-calendar"></div></div></section>
+<details class="fin-rules"><summary>Totais, pagamentos pendentes e receitas</summary><div id="finCards" class="fin-cards"></div><div class="fin-overview-layout"><section class="fin-upcoming-panel" aria-labelledby="upcomingHeading"><div class="row spread"><h3 id="upcomingHeading">Pagamentos pendentes</h3><a href="#finMovements">Ver movimentos</a></div><div id="finUpcoming"></div></section><section class="fin-income-panel" aria-labelledby="incomeHeading"><h3 id="incomeHeading">Receitas do período</h3><div id="finIncome"></div></section></div>
+</details>
+
+<details class="fin-rules" id="finMovements"><summary>Consultar movimentos previstos e realizados</summary><div class="row spread"><h3>Previsto e realizado</h3><select id="finFilter" aria-label="Filtrar movimentos financeiros"><option value="">Todos os movimentos</option><option value="income">Receitas</option><option value="expense">Despesas</option><option value="reserve">Reservas</option><option value="release">Liberações de reserva</option></select></div>
+<div class="fin-table-wrap"><table class="fin-table"><thead><tr><th>Tipo</th><th>Descrição</th><th>Previsto</th><th>Realizado</th><th>Status</th><th>Ação</th></tr></thead><tbody id="finLedger"></tbody></table></div>
+</details>
+<details class="fin-rules"><summary>Receitas e despesas recorrentes · editar valores e datas</summary><p>Registros sem data aguardam configuração e ficam fora do calendário e dos totais. As contas já existentes na Agenda aparecem aqui uma única vez.</p><div class="fin-table-wrap"><table class="fin-table"><thead><tr><th>Descrição</th><th>Tipo</th><th>Valor</th><th>Frequência</th><th>Primeira data</th><th>Ação</th></tr></thead><tbody id="finSources"></tbody></table></div></details>
+
+</div>
+</section>
+<section id="metas" class="panel" hidden><div class="row spread"><h2>Seus objetivos</h2><button id="newGoal" class="primary">＋ Nova meta</button></div><div id="goals"></div></section>
+<section id="dados" class="panel" hidden><h2>Seus dados</h2><p>A agenda e as metas são compartilhadas com a família e salvas na nuvem. Os temas são escolhidos neste navegador.</p>
+<p id="cloudStatus" role="status">Conectando…</p><button type="button" id="refreshCloud">Atualizar agora</button> <button type="button" id="logoutPin">Sair</button>
+<div id="localRecovery" hidden><h3>Dados antigos deste aparelho</h3><p>Confira o backup local antes de juntar os registros com a nuvem. Registros idênticos serão ignorados. Você poderá escolher como resolver diferenças.</p><button type="button" id="recoverLocal">Revisar e juntar dados locais</button></div><div class="row"><button id="export" class="primary">Exportar backup</button><button id="import">Importar backup</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="foot">A importação mostra os registros novos e as diferenças antes de juntar o backup à agenda compartilhada.</p></section>
+<section id="wishes" class="panel" hidden>
+<h2>Wish de presentes</h2>
+<form id="wishForm" class="goal"><label>Para quem<select name="person"></select></label>
+<label>Nome do presente<input name="title" maxlength="100"></label>
+<label>Link do presente<input type="url" name="url" maxlength="2000" placeholder="https://"></label>
+<button class="primary">Adicionar presente</button><p role="status"></p></form><div id="wishList"></div></section>
+<section id="receipts" class="panel" hidden><h2>Notas fiscais e garantias</h2>
+<form id="receiptForm" class="goal"><label>Item comprado<input name="title" required maxlength="100"></label>
+<label>Loja (opcional)<input name="shop" maxlength="150"></label>
+<label>Link do produto (opcional)<input name="productUrl" type="url" maxlength="2000" placeholder="https://"></label>
+<label>Data da compra (opcional)<input type="date" name="date"></label>
+<label>Valor em {{CURRENCY}} (opcional)<input name="price" type="number" min="0" step="0.01"></label>
+<label>Garantia em meses<input name="months" type="number" min="0" max="1200" placeholder="Opcional"></label>
+<label>Arquivo do recibo (JPG ou PDF, até 4 MB)<input name="photo" type="file" accept="image/jpeg,application/pdf,.jpg,.jpeg,.pdf"></label>
+<p class="foot">Sem loja, data, valor ou arquivo, a nota fica marcada como pendente para completar depois.</p><button class="primary">Salvar nota fiscal</button><button id="cancelReceiptEdit" type="button" hidden>Cancelar edição</button><p role="status"></p></form><div id="receiptList"></div></section>
+<section id="ideias" class="panel" hidden>
+  <h2>Ideias para o futuro</h2>
+  <ul>
+    <li><strong>Integração com o Google Agenda</strong></li>
+  </ul>
+</section>
+<section id="temas" class="panel" hidden>
+  <h2>Temas</h2>
+  <p>Escolha as cores e o ícone do app neste navegador.</p>
+  <div class="theme-choices" role="group" aria-label="Escolha de tema">
+  <button type="button" class="theme-choice" data-theme-choice="sunset" aria-pressed="false"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7a4 4 0 1 1 7 3"/><path d="M5 12l7-6 7 6m-12-1v6h10v-6"/></svg></span><span>Pôr do sol</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button type="button" class="theme-choice" data-theme-choice="beach" aria-pressed="false"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2-1.5 4.5-1.5S19 19 21 19"/><path d="M5 12l7-6 7 6m-12-1v6h10v-6"/></svg></span><span>Praia</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button type="button" class="theme-choice" data-theme-choice="garden" aria-pressed="false"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8c0-3 2-5 6-5 0 4-2 6-5 6"/><path d="M5 12l7-6 7 6m-12-1v6h10v-6"/></svg></span><span>Jardim de casa</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button type="button" class="theme-choice" data-theme-choice="sela" aria-pressed="false"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-7 8 7M7 10v9h10v-9"/></svg></span><span>Marrom Sela</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button type="button" class="theme-choice" data-theme-choice="poda" aria-pressed="false"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-7 8 7M7 10v9h10v-9"/></svg></span><span>Verde Poda</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button type="button" class="theme-choice" data-theme-choice="cavalete" aria-pressed="false"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-7 8 7M7 10v9h10v-9"/></svg></span><span>Azul e Vinho</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+  <button type="button" data-theme-choice="modern" class="theme-choice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3Z"/></svg><span>Moderno</span><span class="theme-swatches" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button type="button" data-theme-choice="original" aria-pressed="true">Tema original</button>
+</section>
+</main></div>
+<dialog id="financeEditor" aria-labelledby="finDialogTitle"><form id="finForm"><div class="row spread"><h2 id="finDialogTitle"></h2><button type="button" id="finClose" aria-label="Fechar financeiro">×</button></div><div id="finFields"></div><p id="finFormError" class="notice" role="alert" hidden></p><div class="row spread"><button type="submit" class="primary">Salvar</button><div id="finExtra" class="row"></div></div></form></dialog>
+<dialog id="pendingDialog" aria-labelledby="pendingTitle"><div class="row spread"><h2 id="pendingTitle">Itens pendentes</h2><button id="closePending" type="button" aria-label="Fechar lista">×</button></div><p class="muted" id="pendingPeriod"></p><div id="pendingList"></div></dialog>
+<dialog id="editor" aria-labelledby="dialogTitle"><form id="form"><div class="row spread"><h2 id="dialogTitle"></h2><button type="button" data-close aria-label="Fechar">×</button></div><div id="fields"></div><p id="formError" class="form-error" role="alert" hidden></p><div class="row spread"><div id="extra" class="row"></div><button class="primary" type="submit">Salvar</button></div></form></dialog>
+<dialog id="voiceEditor" aria-labelledby="voiceTitle">
+  <form id="voiceForm">
+    <h2 id="voiceTitle">Adicionar por voz</h2>
+    <label>O que você quer adicionar?
+      <textarea id="voiceText" required maxlength="300" rows="3" placeholder="Dentista na próxima terça às três da tarde"></textarea>
+    </label>
+    <p class="foot">Toque no microfone do teclado para ditar ou digite a frase. Confira os campos antes de salvar.</p>
+    <div class="row"><button class="primary">Preencher item</button><button type="button" id="voiceCancel">Cancelar</button></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+/* FINANCE_CORE */
+const $ = id => document.getElementById(id);
+const themeKey = "agenda-familia-theme-modern";
+const themeChoices = [...document.querySelectorAll("[data-theme-choice]")];
+const brandMark = $("brandMark");
+const originalMark = brandMark.innerHTML;
+
+function applyTheme(name) {
+  const choice = themeChoices.find(button => button.dataset.themeChoice === name);
+  const icon = choice?.querySelector("svg");
+  const root = document.documentElement;
+  if (icon) {
+    root.dataset.theme = name;
+    brandMark.replaceChildren(icon.cloneNode(true));
+  } else {
+    delete root.dataset.theme;
+    brandMark.innerHTML = originalMark;
+  }
+  const accent = getComputedStyle(root).getPropertyValue("--green").trim();
+  const artwork = icon
+    ? `<g transform="translate(3 3) scale(1.08)" color="white">${icon.innerHTML}</g>`
+    : `<path d="M7 15l9-8 9 8m-15-2v12h12V13" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${accent}"/><g fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${artwork}</g></svg>`;
+  $("siteIcon").href = "data:image/svg+xml," + encodeURIComponent(favicon);
+  themeChoices.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === (icon ? name : "original"))));
+}
+
+let savedTheme;
+try { savedTheme = localStorage.getItem(themeKey); } catch { /* Storage may be disabled. */ }
+applyTheme(savedTheme || "modern");
+themeChoices.forEach(button => button.addEventListener("click", () => {
+  const name = button.dataset.themeChoice;
+  applyTheme(name);
+  try { localStorage.setItem(themeKey, name); } catch { /* The theme remains active on this page. */ }
+}));
+
+/* FAMILY_CONFIG */
+const people = ["Família",...FAMILY.members.map(m=>m.name)];
+const memberName = id => FAMILY.members.find(m=>m.id===id)?.name ?? id;
+const categories = {
+  Trabalho:["#8063a5","#eee8f5"], Escola:["#407c68","#e2f0e8"],
+  Atividade:["#387599","#e3eff6"], Compromisso:["#6c7144","#edf0d9"],
+  Aniversário:["#a35277","#f5e7ee"], "Tarefa da casa":["#88623c","#f5ecde"],
+  Pagamento:["#9e4d3b","#f7e8e1"]
+};
+const repeats = {none:"Uma vez",weekly:"Toda semana",fortnight:"A cada duas semanas",monthly:"Todo mês",bimonthly:"A cada dois meses",quarterly:"A cada três meses",yearly:"Todo ano"};
+const localDate = new Intl.DateTimeFormat("en-CA",{timeZone:FAMILY.timeZone,year:"numeric",month:"2-digit",day:"2-digit"});
+const today = () => localDate.format(new Date());
+const parse = iso => new Date(iso+"T12:00:00Z");
+const iso = d => d.toISOString().slice(0,10);
+const addDays = (s,n) => iso(new Date(+parse(s)+n*86400000));
+// UTC offset of the family time zone on a given day, such as "-03:00".
+const zoneOffset = s => new Intl.DateTimeFormat("en-US",{timeZone:FAMILY.timeZone,timeZoneName:"longOffset"}).formatToParts(parse(s)).find(x=>x.type==="timeZoneName").value.slice(3) || "+00:00";
+const monday = s => addDays(s,-((parse(s).getUTCDay()+6)%7));
+const sunday = s => addDays(s,-parse(s).getUTCDay());
+const fmt = (s,options) => new Intl.DateTimeFormat("pt-BR",{...options,timeZone:"UTC"}).format(parse(s));
+const money = n => new Intl.NumberFormat("pt-BR",{style:"currency",currency:FAMILY.currency}).format(n);
+const receiptMissing=r=>[!r.shop&&'loja',!r.date&&'data',r.price===null&&'valor',!r.photo&&'arquivo'].filter(Boolean);
+const validDate = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(+parse(s)) && iso(parse(s))===s;
+const validTime = s => typeof s==="string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s);
+const amountOK = n => Number.isFinite(n) && n>=0 && n<=1e9;
+const clean = (s,max) => typeof s==="string" && s.length<=max;
+const id = () => globalThis.crypto?.randomUUID?.() ?? Date.now()+"-"+Math.random().toString(36).slice(2);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap = s => s[0].toUpperCase()+s.slice(1);
+const options = entries => entries.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");
+const storageKey = "agenda-familia-v1";
+/* END_HELPERS */
+const validHours = (start,end) => start==="" && end==="" || validTime(start) && (end==="" || validTime(end) && start<end);
+const displayHours = item => item.start && (item.end ? item.start+"–"+item.end : item.start+" (início)");
+const validMilestone = (value,target) => value==null || amountOK(value) && value>0 && value<=target;
+function validate(data) {
+  const keys=new Set();
+  function unique(item) {
+    if (!item || !clean(item.id,120) || !item.id || keys.has(item.id)) return false;
+    keys.add(item.id);
+    return clean(item.title,100) && item.title.trim().length>0;
+  }
+  const dates = a => Array.isArray(a) && a.every(validDate);
+  if (!data || data.version!==1 || !Array.isArray(data.items) || data.items.length>5000 || !Array.isArray(data.goals) || data.goals.length>1000 ||
+      !data.items.every(x=>unique(x) && people.includes(x.person) && Object.hasOwn(categories,x.category) &&
+        Object.hasOwn(repeats,x.repeat) && validDate(x.date) && (x.until==="" || validDate(x.until) && x.until>=x.date) &&
+        validHours(x.start,x.end) &&
+        (x.amount===null || amountOK(x.amount)) && clean(x.notes,1500) && dates(x.done) && dates(x.skipped)) ||
+      !data.goals.every(x=>unique(x) && amountOK(x.target) && x.target>0 && amountOK(x.saved) && (x.currentFortnight==null||amountOK(x.currentFortnight)) && (x.targetFortnight==null||amountOK(x.targetFortnight)) && validMilestone(x.milestone,x.target) && (x.date==="" || validDate(x.date)))) {
+    throw new Error("Formato de backup inválido.");
+  }
+  validateFinance(data);
+  const giftPeople=people;
+  if(data.wishes!==undefined && (!Array.isArray(data.wishes)||!data.wishes.every(w=>w && clean(w.id,120)&&w.id&&giftPeople.includes(w.person)&&clean(w.title,100)&&clean(w.url,2000)&&(w.title.trim()||w.url)&&(!w.url||/^https?:\/\//i.test(w.url)))))throw Error('Presente inválido.');
+  if(data.receipts!==undefined && (!Array.isArray(data.receipts)||!data.receipts.every(r=>unique(r)&&clean(r.shop,150)&&(r.date===''||validDate(r.date))&&(r.price===null||amountOK(r.price))&&(r.months===null||Number.isInteger(r.months)&&r.months>=0&&r.months<=1200)&&(!r.productUrl||clean(r.productUrl,2000)&&/^https?:\/\//i.test(r.productUrl))&&(!r.photo||/^[a-f0-9-]{36}$/.test(r.photo)))))throw Error('Nota fiscal inválida.');
+  return data;
+}
+/* END_VALIDATION */
+function upgrade(data) { return data; }
+let state={version:1,items:[],goals:[]};
+let cursor=today(), mode="week", tab="agenda", editing=null;
+let cloudReady=false, cloudBusy=false, cloudRevision=0, cloudEmail="", pendingWrite=null;
+let localBackup=null;
+try { const raw=localStorage.getItem(storageKey); if(raw) localBackup=upgrade(validate(JSON.parse(raw))); } catch {}
+function setNotice(text) { $("notice").textContent=text; $("notice").hidden=!text; }
+function lockCloud() {
+  const locked=!cloudReady || cloudBusy || !!pendingWrite;
+  for(const key of ["newItem","newGoal","import","recoverLocal"]) $(key).disabled=locked;
+  document.querySelectorAll("[data-fin-new],#finOpening").forEach(button=>button.disabled=locked);
+  $("export").disabled=!cloudReady;
+  $("pendingCloud").hidden=!pendingWrite;
+  $("retrySave").disabled=cloudBusy;
+  $("retryCloud").disabled=cloudBusy;
+}
+async function api(path,options={}) {
+  const response=await fetch(path,{cache:"no-store",...options});
+  const data=await response.json();
+  if(!response.ok) { const error=new Error(data.error||"Não foi possível salvar."); error.data=data; error.status=response.status; if(response.status===401) lockPin(); throw error; }
+  return data;
+}
+function draftKey() { return "agenda-familia-pending-"+cloudEmail; }
+function keepDraft() {
+  try { if(pendingWrite) localStorage.setItem(draftKey(),JSON.stringify(pendingWrite)); else localStorage.removeItem(draftKey()); } catch { setNotice("O navegador não conseguiu guardar a cópia da alteração. Use Exportar alteração antes de fechar a página."); }
+}
+async function sendPending() {
+  if(cloudBusy || !pendingWrite) return;
+  cloudBusy=true; lockCloud();
+  try {
+    const options={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pendingWrite)};
+    let result;
+    try { result=await api("/api/state",options); }
+    catch(error) { if(error.status) throw error; result=await api("/api/state",options); }
+    state=validate(result.state); cloudRevision=result.revision;
+    pendingWrite=null; keepDraft(); render();
+    $("cloudStatus").textContent="Salvo na nuvem · "+cloudEmail;
+    return true;
+  } catch(error) {
+    if(error.data?.state) { state=validate(error.data.state); cloudRevision=error.data.revision; render(); }
+    $("pendingReason").textContent=error.message;
+    $("cloudStatus").textContent="Alteração aguardando salvamento · "+cloudEmail;
+    throw error;
+  } finally { cloudBusy=false; lockCloud(); }
+}
+async function persist(next) {
+  if(!cloudReady || cloudBusy || pendingWrite) throw new Error("Aguarde o salvamento ou resolva a alteração pendente.");
+  pendingWrite={operation:id(),base:structuredClone(state),next:validate(next)};
+  keepDraft();
+  await sendPending();
+}
+async function update(change,text) {
+  const next=structuredClone(state);
+  change(next);
+  await persist(next);
+  render(); setNotice(text);
+}
+function occurs(item,date) {
+  if (date<item.date || item.until && date>item.until || item.skipped.includes(date)) return false;
+  const delta=(parse(date)-parse(item.date))/86400000;
+  if (item.repeat==="weekly") return delta%7===0;
+  if (item.repeat==="fortnight") return delta%14===0;
+  if (item.repeat==="none") return delta===0;
+  const [year,month,day]=date.split("-").map(Number);
+  const [,baseMonth,baseDay]=item.date.split("-").map(Number);
+  const last=new Date(Date.UTC(year,month,0)).getUTCDate();
+  return (item.repeat==="monthly" || item.repeat==="quarterly" && (month-baseMonth+12)%3===0 || item.repeat==="bimonthly" && (month-baseMonth+12)%2===0 || item.repeat==="yearly" && month===baseMonth) && day===Math.min(baseDay,last);
+}
+function completesAutomatically(item) {
+  return ["Trabalho","Escola","Atividade"].includes(item.category);
+}
+function eventsOn(date,now) {
+  return state.items.filter(x=>x.category!=='Pagamento').filter(x=>occurs(x,date)).map(x=>{
+    const autoEnd=completesAutomatically(x)
+      ? Date.parse(x.end ? date+"T"+x.end+":00"+zoneOffset(date) : addDays(date,1)+"T00:00:00"+zoneOffset(addDays(date,1)))
+      : null;
+    const actual=state.financeActuals?.find(value=>value.sourceId===x.id && value.day===date);
+    return {...x,amount:x.done.includes(date)&&actual?actual.amount:x.amount,day:date,autoEnd,complete:x.done.includes(date) || autoEnd!==null && now>=autoEnd};
+  })
+    .sort((a,b)=>Number(a.category==="Pagamento")-Number(b.category==="Pagamento") ||
+      a.start.localeCompare(b.start) || a.title.localeCompare(b.title,"pt-BR"));
+}
+function clashes(events) {
+  const timed=events.filter(x=>x.start && !x.complete), pairs=[];
+  timed.forEach((a,i)=>timed.slice(i+1).forEach(b=>{
+    const related = a.person===b.person || a.person==="Família" || b.person==="Família";
+    const overlap = a.end && b.end ? a.start<b.end && b.start<a.end :
+      a.start===b.start || a.end && a.start<=b.start && b.start<a.end || b.end && b.start<=a.start && a.start<b.end;
+    if (related && overlap) pairs.push([a,b]);
+  }));
+  return pairs;
+}
+function visible(x) {
+  return (!$("person").value || x.person===$("person").value) && (!$("category").value || x.category===$("category").value);
+}
+function periodDates() {
+  if (mode==="week") return Array.from({length:7},(_,i)=>addDays(sunday(cursor),i));
+  const first=cursor.slice(0,7)+"-01", base=sunday(first);
+  const [y,m]=first.split("-").map(Number);
+  const count=Math.ceil(((parse(first)-parse(base))/86400000+new Date(Date.UTC(y,m,0)).getUTCDate())/7)*7;
+  return Array.from({length:count},(_,i)=>addDays(base,i));
+}
+function eventButton(x,conflict,includeCategory=false) {
+  const [accent,tint]=categories[x.category];
+  const detail=[displayHours(x),x.person,includeCategory && x.category].filter(Boolean).join(" · ");
+  return `<button class="event${x.complete?" done":""}" style="--accent:${accent};--tint:${tint}" ${x.afterpaySummary?`data-fin-summary="${x.day}"`:`data-event="${esc(x.id)}" data-date="${x.day}"`} title="${esc(detail+" · "+x.category)}" aria-label="${esc(x.title+" · "+detail+(x.complete?" · concluído":"")+(conflict?" · conflito":""))}"><b>${x.complete?"✓ ":""}${esc(x.title)}</b>${conflict?' <span class="warning" aria-hidden="true">⚠</span>':""}<small>${esc(detail)}</small></button>`;
+}
+function goalMilestone(goal) {
+  if (goal.milestone==null) return "";
+  const remaining = Math.round((goal.milestone-goal.saved)*100)/100;
+  return `<p><strong>Marco de ${money(goal.milestone)}</strong> · ${remaining<=0?"Atingido":"Faltam "+money(remaining)}</p><progress aria-label="Progresso até o marco" max="${goal.milestone}" value="${Math.min(goal.saved,goal.milestone)}"></progress>`;
+}
+function savingsPace(goal){
+ if(goal.currentFortnight==null && goal.targetFortnight==null)return '';
+ return `<p><strong>Economia quinzenal</strong><br>Média atual: ${money(goal.currentFortnight??0)} · Objetivo: ${money(goal.targetFortnight??0)}<br>Diferença por quinzena: ${money((goal.targetFortnight??0)-(goal.currentFortnight??0))}</p><p class="muted">Valores de referência para planejamento. Não são depósitos realizados nem reservas automáticas.</p>`;
+}
+const googleMember=id=>FAMILY.members.some(m=>m.id===id&&m.login&&m.google&&m.email);
+function renderGoogleConnect(user){
+  const form=$("googleConnect"),others=FAMILY.members.filter(m=>!m.login&&m.google&&m.email);
+  form.hidden=!googleMember(user);
+  form.innerHTML='<button type="submit">Conectar meu Google Agenda</button>'+others.map(m=>`<button type="submit" formaction="/api/google/connect/${esc(m.id)}">Conectar agenda de ${esc(m.name)}</button>`).join("");
+}
+let googleRows=[],googleProfiles=[],googlePeriod='',googleExpiry=0,googleVersion=0,googleEditing=null;
+async function loadGoogle(dates,force=false){
+  if(!cloudReady||pinLocked||!googleMember(cloudUser))return;
+  const from=dates[0],to=addDays(dates.at(-1),1),period=from+'/'+to;
+  if(!force && googlePeriod===period && Date.now()<googleExpiry)return;
+  if(googlePeriod!==period)googleRows=[];
+  googlePeriod=period;googleExpiry=Date.now()+60000;
+  const version=++googleVersion;
+  try{
+    const data=await api('/api/google/events?from='+from+'&to='+to);
+    if(version!==googleVersion||pinLocked)return;
+    googleRows=data.events;googleProfiles=data.profiles;
+    $('googleStatus').textContent=data.errors.join(' ') || (googleProfiles.length?'Google Agenda · '+googleProfiles.map(memberName).join(', '):'Conecte sua conta em Configurações para ver o Google Agenda.');
+    $('googleNew').hidden=!googleProfiles.length;
+    render();
+  }catch(error){if(version===googleVersion)$('googleStatus').textContent=error.message;}
+}
+function googleOn(date){
+  return googleRows.filter(e=>e.startAt.slice(0,10)<=date && e.endAt>date && e.endAt!==date+'T00:00').map(e=>({...e,day:date,start:e.startAt.startsWith(date)?e.startAt.slice(11):'',end:e.endAt.startsWith(date)?e.endAt.slice(11):'',complete:false,autoEnd:null}));
+}
+function googleEditor(item=null){
+  googleEditing={item,requestId:crypto.randomUUID().replaceAll('-','')};
+  const form=$('googleForm');
+  form.elements.profile.innerHTML=options(googleProfiles.map(p=>[p,memberName(p)]));
+  form.elements.profile.value=item?.profile || (googleProfiles.includes(cloudUser)?cloudUser:googleProfiles[0]);
+  form.elements.profile.disabled=!!item;
+  form.elements.title.value=item?.title||'';
+  const start=item?.startAt||cursor+'T09:00',end=item?.endAt||cursor+'T10:00';
+  form.elements.startDate.value=start.slice(0,10);form.elements.endDate.value=end.length===10?addDays(end,-1):end.slice(0,10);
+  form.elements.startTime.value=start.slice(11);form.elements.endTime.value=end.slice(11);
+  $('googleError').textContent='';$('googleDialog').showModal();
+}
+$('googleNew').onclick=()=>googleEditor();
+$('googleClose').onclick=()=>$('googleDialog').close();
+$('googleForm').onsubmit=async event=>{
+  event.preventDefault();
+  const form=event.target.elements,{item,requestId}=googleEditing;
+  const payload={title:form.title.value,profile:form.profile.value,eventId:item?.id.split(':')[2],etag:item?.etag,requestId,
+    startAt:form.startDate.value+(form.startTime.value?'T'+form.startTime.value:''),
+    endAt:form.endTime.value?form.endDate.value+'T'+form.endTime.value:addDays(form.endDate.value,1)};
+  $('googleSave').disabled=true;
+  try{await api('/api/google/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});$('googleDialog').close();await loadGoogle(periodDates(),true);}
+  catch(error){$('googleError').textContent=error.message;}
+  finally{$('googleSave').disabled=false;}
+};
+
+let completionTimer;
+function render() {
+  clearTimeout(completionTimer);
+  const dates=periodDates(), now=today(), currentTime=Date.now(), allPairs=[];
+  if(cloudReady)loadGoogle(dates);
+  let nextCompletion=Infinity;
+  const pending=[];
+  let paid=0;
+  $("period").textContent=mode==="month" ? cap(fmt(cursor,{month:"long",year:"numeric"})) :
+    fmt(dates[0],{day:"numeric",month:"short"})+" – "+fmt(dates[6],{day:"numeric",month:"short",year:"numeric"});
+  $("calendar").className="grid"+(mode==="month"?" month":"");
+  $("calendar").innerHTML=dates.map((date,i)=>{
+    const all=eventsOn(date,currentTime).concat(googleOn(date)).sort((a,b)=>a.start.localeCompare(b.start)), list=all.filter(visible);
+    for (const item of all) {
+      if (!item.complete && item.autoEnd!==null) nextCompletion=Math.min(nextCompletion,item.autoEnd);
+    }
+    const pairs=clashes(all).filter(pair=>pair.some(visible));
+    const outside=mode==="month" && date.slice(0,7)!==cursor.slice(0,7);
+    if (!outside) {
+      allPairs.push(...pairs);
+      pending.push(...list.filter(x=>!x.complete && x.autoEnd===null));
+      paid+=list.filter(x=>!x.complete && x.category==="Pagamento").reduce((sum,x)=>sum+(x.amount??0),0);
+    }
+    const label=mode==="week" || i<7 ? cap(fmt(date,{weekday:"short"})).replace(".","")+" " : "";
+    return `<div class="day${outside?" out":""}${date===now?" today":""}"><div class="dayhead"><span class="date">${label}${Number(date.slice(-2))}</span><button class="add-day" data-add="${date}" aria-label="Adicionar em ${esc(fmt(date,{day:"numeric",month:"long"}))}">+</button></div>${consolidateAfterpay(list).map(x=>eventButton(x,pairs.some(pair=>pair.some(y=>y.id===x.id)))).join("")}</div>`;
+  }).join("");
+  if (Number.isFinite(nextCompletion)) {
+    completionTimer=setTimeout(render,Math.min(2147483647,Math.max(0,nextCompletion-Date.now())));
+  }
+  $("stats").innerHTML=[[pending.length,'<button id="viewPending" class="stat-link" type="button" aria-haspopup="dialog">Itens pendentes</button>'],[allPairs.length,"Conflitos de horário"]].map(([v,l])=>`<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
+  $("pendingPeriod").textContent=$("period").textContent+" · "+pending.length+" "+(pending.length===1?"ocorrência":"ocorrências");
+  $("pendingList").innerHTML=pending.length ? `<ul class="pending-list">${pending.map(item=>`<li><time class="muted" datetime="${item.day}">${fmt(item.day,{weekday:"short",day:"numeric",month:"short"})}</time>${eventButton(item,false,true)}</li>`).join("")}</ul>` : '<p class="blank">Nenhum item pendente para este período e estes filtros.</p>';
+  $("conflicts").innerHTML=allPairs.length ? `<details class="conflicts"><summary>${allPairs.length} ${allPairs.length===1?"conflito de horário":"conflitos de horário"} no período</summary><ul>${allPairs.map(([a,b])=>`<li>${fmt(a.day,{day:"numeric",month:"short"})} · ${esc(a.title)} (${displayHours(a)}) e ${esc(b.title)} (${displayHours(b)})${a.end && b.end ? "" : " · possível conflito"}</li>`).join("")}</ul></details>`:"";
+  $("goals").innerHTML=state.goals.map(g=>`<article class="goal"><div class="row spread"><h3>${esc(g.title)}</h3><button data-goal="${esc(g.id)}">Editar</button></div><p>${money(g.saved)} de ${money(g.target)} · ${Math.floor(g.saved/g.target*100)}%</p><progress aria-label="${esc(g.title)}" max="${g.target}" value="${Math.min(g.saved,g.target)}"></progress><p class="muted">${g.saved>=g.target?"Meta atingida":"Faltam "+money(g.target-g.saved)}${g.date?" · Prazo "+fmt(g.date,{dateStyle:"short"}):""}</p>${goalMilestone(g)}${savingsPace(g)}<button class="primary" data-deposit="${esc(g.id)}">＋ Registrar valor poupado</button></article>`).join("") || '<p class="blank">Adicione uma meta para acompanhar quanto já guardou.</p>';
+  renderFinance();renderFamilyLists();
+}
+function showTab(next) {
+  if(next==="temas" || next==="dados") $("settingsNav").open=true;
+  tab=next;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===tab)));
+  ["agenda","financeiro","metas","dados","ideias","temas","wishes","receipts"].forEach(k=>$(k).hidden=k!==tab);
+  $("stats").hidden=tab!=="agenda";
+  $("newItem").hidden=tab!=="agenda";
+  const pageTitles={agenda:'Agenda da família',financeiro:'Financeiro da família',metas:'Metas da família',dados:'Seus dados',ideias:'Ideias para o futuro',temas:'Temas',wishes:'Wish de presentes',receipts:'Notas fiscais'};
+  document.querySelector('.hero h1').textContent=pageTitles[tab]||FAMILY.appName;
+  const pageDescriptions={agenda:'Sua semana, organizada em um só lugar.',financeiro:'Entradas, contas e reservas nas datas em que acontecem.',metas:'Acompanhe o que vocês estão construindo juntos.'};
+  document.querySelector('.hero p').textContent=pageDescriptions[tab]||'O dia a dia da família, em um só lugar.';
+  if(tab==='financeiro')renderFinance();
+  if(tab==='wishes'||tab==='receipts')document.querySelector('.hero h1').textContent=tab==='wishes'?'Wish de presentes':'Notas fiscais';
+}
+function renderFamilyLists(){
+  $("wishList").innerHTML=[...people.slice(1),'Família'].map(person=>{
+    const list=(state.wishes||[]).filter(w=>w.person===person);
+    return '<article class="goal"><h3>'+esc(person)+'</h3>'+ (list.map(w=>'<p>'+ (w.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(w.url)+'">'+esc(w.title||new URL(w.url).hostname)+'</a>':esc(w.title))+'</p>').join('')||'<p>Nenhum presente na lista.</p>')+'</article>';
+  }).join('');
+  $("receiptList").innerHTML=[...(state.receipts||[])].sort((a,b)=>receiptMissing(b).length-receiptMissing(a).length||(b.date||'').localeCompare(a.date||'')).map(r=>'<article class="goal"><h3>'+esc(r.title)+'</h3>'+(receiptMissing(r).length?'<p class="warning"><strong>Pendente:</strong> falta '+receiptMissing(r).join(', ')+'.</p>':'')+'<p>'+[r.shop?esc(r.shop):'',r.date?fmt(r.date,{dateStyle:'short'}):'',r.price===null?'':money(r.price)].filter(Boolean).join(' · ')+'</p><p>'+ (r.months===null?'Garantia não informada':r.months===0?'Sem garantia':'Garantia de '+r.months+' meses')+'</p>'+(r.productUrl?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(r.productUrl)+'">Ver produto</a></p>':'')+(r.photo?'<a target="_blank" rel="noopener" href="/api/receipt-photo/'+esc(r.photo)+'">Ver recibo</a>':'')+'<p><button type="button" data-edit-receipt="'+esc(r.id)+'">Editar</button></p></article>').join('')||'<p>Nenhuma nota fiscal cadastrada.</p>';
+}
+let editingReceiptId=null;
+$('receiptList').onclick=event=>{
+ const button=event.target.closest('[data-edit-receipt]');if(!button)return;
+ const receipt=(state.receipts||[]).find(r=>r.id===button.dataset.editReceipt);if(!receipt)return;
+ editingReceiptId=receipt.id;
+ const form=$('receiptForm');form.reset();
+ for(const key of ['title','shop','date','price','months','productUrl'])form.elements[key].value=receipt[key]??'';
+ form.querySelector('.primary').textContent='Salvar alterações';
+ form.querySelector('[role=status]').textContent='Editando nota fiscal. O anexo atual será mantido se nenhum novo arquivo for escolhido.';
+ $('cancelReceiptEdit').hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('cancelReceiptEdit').onclick=()=>{editingReceiptId=null;$('receiptForm').reset();$('receiptForm').querySelector('.primary').textContent='Salvar nota fiscal';$('receiptForm').querySelector('[role=status]').textContent='';$('cancelReceiptEdit').hidden=true;};
+for(const formId of ['wishForm','receiptForm'])$(formId).onsubmit=async event=>{
+  event.preventDefault();
+  const f=event.currentTarget,button=f.querySelector('button'),status=f.querySelector('[role=status]');
+  if(button.disabled)return;
+  button.disabled=true;
+  try{
+    const values=new FormData(f),title=String(values.get('title')).trim();
+    if(formId==='wishForm'){
+      const url=String(values.get('url')).trim();
+      if(!title&&!url)throw Error('Informe o nome ou o link do presente.');
+      if(url&&!['http:','https:'].includes(new URL(url).protocol))throw Error('Use um link http ou https.');
+      await update(s=>(s.wishes??=[]).push({id:id(),title,url,person:values.get('person')}),'Presente adicionado.');
+    }else{
+      const productUrl=String(values.get('productUrl')||'').trim();
+      if(productUrl&&!['http:','https:'].includes(new URL(productUrl).protocol))throw Error('Use um link http ou https para o produto.');
+      const file=values.get('photo');
+      if(file.size>4*1024*1024)throw Error('Escolha um JPG ou PDF de até 4 MB.');
+      const existingReceipt=editingReceiptId?(state.receipts||[]).find(r=>r.id===editingReceiptId):null;
+      if(editingReceiptId&&!existingReceipt)throw Error('Nota fiscal indisponível. Atualize a página.');
+      const photo=file.size?(await api('/api/receipt-photo',{method:'POST',body:file})).photoId:(existingReceipt?.photo||'');
+      const receipt={...existingReceipt,id:editingReceiptId||id(),title,shop:values.get('shop').trim(),date:values.get('date'),price:values.get('price')===''?null:Number(values.get('price')),months:values.get('months')===''?null:Number(values.get('months')),photo,productUrl};
+      await update(s=>{s.receipts??=[];if(editingReceiptId){const index=s.receipts.findIndex(r=>r.id===editingReceiptId);if(index<0)throw Error('Nota fiscal indisponível.');s.receipts[index]=receipt;}else s.receipts.push(receipt);},'Nota fiscal salva.');
+      editingReceiptId=null;$('cancelReceiptEdit').hidden=true;button.textContent='Salvar nota fiscal';
+    }
+    f.reset();status.textContent='Salvo.';
+  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
+};
+function field(label,name,value="",attrs="") { return `<label>${label}<input name="${name}" value="${esc(value)}" ${attrs}></label>`; }
+function select(label,name,entries) { return `<label>${label}<select name="${name}">${options(entries)}</select></label>`; }
+function openEditor(type,item=null,date=cursor) {
+  if(!cloudReady || cloudBusy || pendingWrite) { setNotice("Aguarde a conexão ou resolva a alteração pendente."); return; }
+  editing={type,item,date};
+  $("formError").hidden=true;
+  $("extra").innerHTML="";
+  const recurring=item?.repeat && item.repeat!=="none";
+  const d=item??{title:"",person:$("person").value||"Família",category:$("category").value||"Compromisso",repeat:"none",date,start:"",end:"",amount:null,notes:"",until:""};
+  if(type==="event") {
+    $("dialogTitle").textContent=item?"Editar item":"Novo item";
+    $("fields").innerHTML=`${field("Título","title",d.title,"required maxlength=100")}<div class="pair">${select("Pessoa","person",people.map(x=>[x,x]))}${select("Categoria","category",Object.keys(categories).filter(x=>x!=='Pagamento').map(x=>[x,x]))}</div><div class="pair">${field(recurring?"Início da série":"Data","date",d.date,'type="date" required')}${select("Repetição","repeat",Object.entries(repeats))}</div><div class="pair">${field("Início","start",d.start,'type="time"')}${field("Fim","end",d.end,'type="time"')}</div><div class="pair">${field("Último dia da série (opcional)","until",d.until,'type="date"')}</div><label>Observações<textarea name="notes" rows="2" maxlength="1500">${esc(d.notes)}</textarea></label>${recurring?`<p class="foot">Salvar atualiza a série. Concluir e excluir esta data valem para ${fmt(date,{dateStyle:"short"})}.</p>`:""}`;
+    for(const name of ["person","category","repeat"]) $("form").elements[name].value=d[name];
+    if(item) $("extra").innerHTML=`${completesAutomatically(item)?"":`<button type="button" data-action="done">${item.done.includes(date)?"Reabrir":"Concluir"}</button>`}<button type="button" class="danger" data-action="delete">${recurring?"Excluir série":"Excluir"}</button>${recurring?'<button type="button" class="danger" data-action="skip">Excluir esta data</button>':""}`;
+  } else if(type==="goal") {
+    $("dialogTitle").textContent=item?"Editar meta":"Nova meta";
+    $("fields").innerHTML=field("Nome da meta","title",d.title,"required maxlength=100")+`<div class="pair">${field("Meta em {{CURRENCY}}","target",d.target??"",'required type="number" min="0.01" max="1000000000" step="0.01"')}${field("Já poupado em {{CURRENCY}}","saved",d.saved??0,'required type="number" min="0" max="1000000000" step="0.01"')}</div>`+`<div class="pair">${field("Marco em {{CURRENCY}} (opcional)","milestone",d.milestone??"",'type="number" min="0.01" max="1000000000" step="0.01"')}${field("Prazo (opcional)","date",item?.date??"",'type="date"')}</div>`;
+    $("fields").innerHTML+=`<div class="pair">${field("Economia atual por quinzena ({{CURRENCY}})","currentFortnight",d.currentFortnight??"",'type="number" min="0" max="1000000000" step="0.01"')}${field("Objetivo por quinzena ({{CURRENCY}})","targetFortnight",d.targetFortnight??"",'type="number" min="0" max="1000000000" step="0.01"')}</div>`;
+    if(item) $("extra").innerHTML='<button type="button" class="danger" data-action="delete">Excluir meta</button>';
+  } else {
+    $("dialogTitle").textContent="Registrar valor poupado";
+    $("fields").innerHTML=`<p>${esc(item.title)}</p>`+field("Valor em {{CURRENCY}}","deposit","",'required type="number" min="0.01" max="1000000000" step="0.01"');
+  }
+  $("editor").showModal();
+}
+async function saveForm(event) {
+  event.preventDefault();
+  const {type,item}=editing, data=Object.fromEntries(new FormData(event.target));
+  const title=data.title?.trim();
+  try {
+    if(type!=="deposit" && !title) throw new Error("Preencha o título.");
+    if(type==="event") {
+      if (!validDate(data.date) || data.until && (!validDate(data.until) || data.until<data.date)) throw new Error("Confira as datas da série.");
+      if (!validHours(data.start,data.end)) throw new Error("Informe o início. Se preencher o fim, use um horário posterior no mesmo dia.");
+      const dateChanged=item && item.date!==data.date;
+      const entry={...data,title,id:item?.id??id(),amount:item?.amount??null,until:data.repeat==="none"?"":data.until,done:dateChanged && data.repeat==="none" ? (item.done.includes(item.date)?[data.date]:[]) : item?.done??[],skipped:item?.skipped??[]};
+      if (entry.repeat==="none") entry.skipped=[];
+      await update(s=>{s.items=s.items.filter(x=>x.id!==entry.id).concat(entry);},"Item salvo.");
+    } else {
+      const goal=type==="goal"?{...item,currentFortnight:data.currentFortnight===""?null:Number(data.currentFortnight),targetFortnight:data.targetFortnight===""?null:Number(data.targetFortnight),id:item?.id??id(),title,target:Number(data.target),saved:Number(data.saved),milestone:data.milestone===""?null:Number(data.milestone),date:data.date}:
+        {...item,saved:Math.round((item.saved+Number(data.deposit))*100)/100};
+      if (!validMilestone(goal.milestone,goal.target)) throw new Error("O marco precisa ser maior que zero e estar dentro do valor total da meta.");
+      if (!amountOK(goal.saved) || goal.date && !validDate(goal.date)) throw new Error("Confira o valor e a data.");
+      await update(s=>{const i=s.goals.findIndex(x=>x.id===goal.id); if(i<0)s.goals.push(goal); else s.goals[i]=goal;},"Meta atualizada.");
+    }
+    $("editor").close();
+  } catch(error) { formError(error); }
+}
+function formError(error) {
+  $("formError").textContent=error instanceof DOMException?"Não foi possível gravar neste navegador. Confira o armazenamento disponível.":error.message;
+  $("formError").hidden=false;
+}
+async function editAction(action) {
+  const {type,item,date}=editing;
+  const list=type==="goal"?"goals":"items";
+  if(action!=="done" && !confirm(action==="skip"?"Excluir somente esta ocorrência?":type==="goal"?"Excluir esta meta?":item.repeat==="none"?"Excluir este item?":"Excluir a série inteira?")) return;
+  try {
+    await update(s=>{
+      if(action==="delete") { s[list]=s[list].filter(x=>x.id!==item.id); return; }
+      const current=s.items.find(x=>x.id===item.id);
+      if(action==="skip") current.skipped.push(date);
+      else current.done=current.done.includes(date)?current.done.filter(x=>x!==date):current.done.concat(date);
+    },action==="done"?"Status atualizado.":"Item excluído.");
+    $("editor").close();
+  } catch(error) { formError(error); }
+}
+function move(n) {
+  if(mode==="week") cursor=addDays(cursor,7*n);
+  else {
+    const date=parse(cursor.slice(0,7)+"-01");
+    date.setUTCMonth(date.getUTCMonth()+n);
+    cursor=iso(date);
+  }
+  render();
+}
+$("person").innerHTML=options([["","Todas as pessoas"],...people.map(x=>[x,x])]);
+$("wishForm").elements.person.innerHTML=options([...people.slice(1),"Família"].map(x=>[x,x]));
+$("category").innerHTML=options([["","Todas as categorias"],...Object.keys(categories).filter(x=>x!=='Pagamento').map(x=>[x,x])]);
+$("person").onchange=$("category").onchange=render;
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+$("now").onclick=()=>{cursor=today();render();};
+function parseVoiceItem(text, now=today()) {
+  const fold = value => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  let title = text.trim().replace(/[.!?]+$/,"").replace(/^(?:adicionar?|adicione|colocar|coloque|marcar|marque)\s+/i,"");
+  const words = list => list.map(n=>fold(n).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+  const person = FAMILY.members.map(m=>[m.name,new RegExp("\\b(?:"+words([m.name,...(m.aliases??[])])+")\\b")])
+    .find(([,pattern])=>pattern.test(fold(title)))?.[0] ?? "Família";
+  let start="", date="";
+  const time = /\s+(?:as\s+|a\s+)?(\d{1,2}(?::\d{2}|h\d{0,2})|\d{1,2}|uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)(?:\s+horas?)?(?:\s+(da manha|da tarde|da noite))?$/.exec(fold(title));
+  if (time && (/\bas?\s/.test(time[0]) || time[2] || /[h:]/.test(time[1]))) {
+    const words=["","uma","duas","tres","quatro","cinco","seis","sete","oito","nove","dez","onze","doze"];
+    const [hour,minutes="00"]=time[1].split(/[:h]/);
+    let number=words.includes(hour)?words.indexOf(hour):Number(hour);
+    if (time[2] && number>=1 && number<=12) {
+      if (time[2]==="da manha" && number===12) number=0;
+      if (time[2]!=="da manha" && number<12) number+=12;
+    }
+    const candidate=String(number).padStart(2,"0")+":"+(minutes||"00").padStart(2,"0");
+    if (validTime(candidate)) { start=candidate; title=title.slice(0,time.index); }
+  }
+  const day = /\s+(?:(?:na|no|em|dia)\s+)?(hoje|amanha|(?:proxim[oa]\s+)?(?:domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:-feira)?|\d{1,2}\/\d{1,2}(?:\/\d{4})?)$/.exec(fold(title));
+  if (day) {
+    const when=day[1];
+    if (when==="hoje" || when==="amanha") date=addDays(now,Number(when==="amanha"));
+    else if (when.includes("/")) {
+      const [d,m,y=now.slice(0,4)]=when.split("/");
+      const candidate=y+"-"+m.padStart(2,"0")+"-"+d.padStart(2,"0");
+      if (validDate(candidate)) date=candidate;
+    } else {
+      const weekday=["domingo","segunda","terca","quarta","quinta","sexta","sabado"]
+        .indexOf(when.replace(/^proxim[oa] /,"").replace(/-feira$/,""));
+      date=addDays(now,(weekday-parse(now).getUTCDay()+7)%7||7);
+    }
+    if (date) title=title.slice(0,day.index);
+  }
+  const task=/^tarefa(?:\s+de)?[:\s]+/i.exec(title);
+  if (task) title=title.slice(task[0].length);
+  return {title:title.trim().slice(0,100),person,date,start,category:task?"Tarefa da casa":"Compromisso"};
+}
+$("voiceCancel").onclick=()=>$("voiceEditor").close();
+$("voiceForm").onsubmit=event=>{
+  event.preventDefault();
+  const draft=parseVoiceItem($("voiceText").value);
+  $("voiceEditor").close();
+  openEditor("event",null,draft.date||today());
+  for (const [name,value] of Object.entries(draft)) $("form").elements[name].value=value;
+};
+$("newItem").onclick=()=>openEditor("event",null,tab==="agenda"?cursor:today());
+$("newGoal").onclick=()=>openEditor("goal");
+$("form").onsubmit=saveForm;
+$("export").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.href=url;link.download="agenda-familia-"+today()+".json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  setNotice("Backup exportado.");
+};
+$("import").onclick=()=>$("file").click();
+async function mergeBackup(backup) {
+  if(!cloudReady || cloudBusy || pendingWrite) throw new Error("Resolva primeiro a alteração pendente.");
+  const next=structuredClone(state);
+  let added=0, changed=0;
+  for(const list of ["items","goals","financeEntries","financeActuals","financeSettings"]) {
+    if(!backup[list])continue;
+    next[list]??=[];
+    for(const item of backup[list]) {
+      const index=next[list].findIndex(x=>x.id===item.id);
+      if(index<0) {
+        const duplicate=next[list].some(existing=>JSON.stringify({...existing,id:""})===JSON.stringify({...item,id:""}));
+        if(!duplicate) { next[list].push(item); added++; }
+      }
+      else if(JSON.stringify(next[list][index])!==JSON.stringify(item)) {
+        if(confirm('O registro “'+(item.title??'Configuração ou valor realizado')+'” está diferente.\n\nNa nuvem:\n'+JSON.stringify(next[list][index],null,2)+'\n\nNo backup:\n'+JSON.stringify(item,null,2)+'\n\nUsar a versão do backup? Cancelar mantém a versão da nuvem.')) { next[list][index]=item; changed++; }
+      }
+    }
+  }
+  if(!added && !changed) { setNotice("Nenhum registro novo para importar."); return; }
+  if(confirm('Juntar '+added+' registros novos e atualizar '+changed+' registros na agenda compartilhada?')) {
+    await persist(next); render(); setNotice("Backup unido à agenda e salvo na nuvem.");
+  }
+}
+$("file").onchange=async event=>{
+  const file=event.target.files[0]; event.target.value="";
+  if(!file) return;
+  try { await mergeBackup(validate(JSON.parse(await file.text()))); }
+  catch(error) { setNotice(error.message); }
+};
+$("recoverLocal").onclick=async()=>{try { await mergeBackup(localBackup); } catch(error) { setNotice(error.message); }};
+document.addEventListener("click",event=>{
+  const b=event.target.closest("button");
+  if(!b) return;
+  const d=b.dataset;
+  if(b.id==="viewPending") $("pendingDialog").showModal();
+  if(b.id==="closePending") $("pendingDialog").close();
+  if(d.tab) showTab(d.tab);
+  if(d.mode) {
+    mode=d.mode;
+    document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    render();
+  }
+  if(d.add) openEditor("event",null,d.add);
+  if(d.event) {
+    if(d.event.startsWith('google:')){
+      const row=googleRows.find(x=>x.id===d.event);
+      if(row?.editable)googleEditor(row);else setNotice("Este compromisso é somente para leitura.");
+      return;
+    }
+    const item=state.items.find(x=>x.id===d.event);
+    if(item?.category==='Pagamento'||state.financeEntries?.some(x=>x.id===d.event&&x.type==='expense'))openFinanceOccurrence(d.event,d.date);
+    else openEditor("event",item,d.date);
+  }
+  if(d.goal) openEditor("goal",state.goals.find(x=>x.id===d.goal));
+  if(d.deposit) openEditor("deposit",state.goals.find(x=>x.id===d.deposit));
+  if(d.action) editAction(d.action);
+  if(Object.hasOwn(d,"close")) $("editor").close();
+});
+window.addEventListener("storage",event=>{
+  if(event.key===themeKey || event.key===null) applyTheme(event.newValue);
+});
+async function refreshCloud() {
+  if(pinLocked || cloudBusy || pendingWrite || ($("editor").open || $("financeEditor").open)) return;
+  const result=await api("/api/state");
+  if(cloudBusy || pendingWrite || ($("editor").open || $("financeEditor").open) || result.revision<cloudRevision) return;
+  state=validate(result.state); cloudRevision=result.revision; cloudReady=true;
+  render(); lockCloud();
+  $("cloudStatus").textContent="Sincronizado · "+cloudEmail+" · "+new Intl.DateTimeFormat("pt-BR",{timeZone:FAMILY.timeZone,hour:"2-digit",minute:"2-digit"}).format(new Date());
+  $("cloudMessage").hidden=true;
+}
+async function startCloud() {
+  try {
+    const me=await api("/api/me"); cloudEmail=me.email; cloudUser=me.user; renderGoogleConnect(me.user);
+    await refreshCloud();
+
+    $("localRecovery").hidden=!localBackup;
+    try { const raw=localStorage.getItem(draftKey()); if(raw) {pendingWrite=JSON.parse(raw);validate(pendingWrite.base);validate(pendingWrite.next);} } catch {pendingWrite=null;}
+    if(pendingWrite) $("pendingReason").textContent="Recuperamos uma alteração que ainda precisa ser salva. Você pode tentar novamente ou exportar uma cópia.";
+    lockCloud();
+  } catch(error) { $("cloudMessage").hidden=false; $("cloudMessage").firstChild.textContent=error.message+" "; }
+}
+$("refreshCloud").onclick=()=>refreshCloud().catch(error=>setNotice(error.message));
+$("retryCloud").onclick=startCloud;
+$("retrySave").onclick=()=>sendPending().then(ok=>{if(ok){$("editor").close();$("financeEditor").close();setNotice("Alteração salva na nuvem.");}}).catch(error=>setNotice(error.message));
+$("discardDraft").onclick=()=>{if(confirm("Descartar a alteração pendente e usar os dados da nuvem? Exporte a alteração antes se quiser guardar uma cópia.")){pendingWrite=null;keepDraft();$("editor").close();$("financeEditor").close();lockCloud();refreshCloud().catch(error=>setNotice(error.message));}};
+$("exportDraft").onclick=()=>{
+  if(!pendingWrite) return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(pendingWrite.next,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="agenda-familia-alteracao-pendente-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+window.addEventListener("focus",()=>refreshCloud().catch(()=>{}));
+setInterval(()=>{if(!document.hidden) refreshCloud().catch(()=>{$("cloudStatus").textContent="Sem conexão. Confira a internet para salvar e atualizar.";});},10000);
+let cloudUser="", pinLocked=false, lastPinActivity=Date.now(), lastPinTouch=Date.now();
+const pinLock=document.createElement("dialog");
+pinLock.setAttribute("aria-label","Sessão bloqueada");
+const lockStyle=document.createElement("style");lockStyle.textContent="dialog[aria-label=\"Sessão bloqueada\"]::backdrop{background:#f7f6f0}dialog[aria-label=\"Sessão bloqueada\"]{z-index:1000}";document.head.append(lockStyle);
+pinLock.style.cssText="padding:0;border:0;border-radius:14px;width:min(95vw,470px);height:460px;max-height:95vh";
+const pinFrame=document.createElement("iframe");pinFrame.title="Digite seu código pessoal";pinFrame.style.cssText="width:100%;height:100%;border:0";pinLock.append(pinFrame);document.body.append(pinLock);
+pinLock.addEventListener("cancel",event=>event.preventDefault());
+function lockPin(){
+ if(pinLocked)return;pinLocked=true;
+ pinFrame.src="/login?user="+encodeURIComponent(cloudUser);
+ pinLock.showModal();
+}
+let pinTouchTimer;
+async function sendPinActivity(){
+ lastPinTouch=Date.now();
+ try{await api("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});}catch{}
+}
+async function touchPin(event){
+ if(!event.isTrusted || pinLocked)return;
+ if(Date.now()-lastPinActivity>=15*60*1000){lockPin();return;}
+ lastPinActivity=Date.now();
+ clearTimeout(pinTouchTimer);
+ if(Date.now()-lastPinTouch<10000){pinTouchTimer=setTimeout(()=>{if(!pinLocked)sendPinActivity();},500);return;}
+ await sendPinActivity();
+}
+for(const type of ["pointerdown","keydown","scroll","touchstart"])document.addEventListener(type,touchPin,{passive:true,capture:true});
+setInterval(()=>{if(Date.now()-lastPinActivity>=15*60*1000)lockPin();},1000);
+window.addEventListener("focus",()=>{if(Date.now()-lastPinActivity>=15*60*1000)lockPin();});
+window.addEventListener("message",async event=>{
+ if(event.origin!==location.origin || event.source!==pinFrame.contentWindow || event.data?.type!=="casa-unlocked")return;
+ try{const me=await api("/api/me");if(me.user!==cloudUser && cloudUser){location.reload();return;}cloudUser=me.user;pinLocked=false;lastPinActivity=lastPinTouch=Date.now();pinLock.close();await startCloud();}catch{}
+});
+$("logoutPin").onclick=async()=>{try{await api("/api/logout",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});location.replace("/");}catch(error){setNotice(error.message);}};
+/* FINANCE_CLIENT */
+
+
+render();lockCloud();startCloud();
+
+</script>
+</body></html>
+
