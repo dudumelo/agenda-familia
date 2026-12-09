@@ -10,8 +10,8 @@ Tudo o que é da sua família fica em [`family.config.json`](family.config.json)
 |---|---|
 | `appName` | Nome que aparece no topo e na tela de login. |
 | `place` | Texto curto no canto da tela, como a cidade. |
-| `timeZone` | Fuso horário no formato IANA, como `America/Sao_Paulo`, `Europe/Lisbon` ou `Australia/Sydney`. |
-| `currency` | Moeda no formato ISO, como `BRL`, `EUR`, `USD` ou `AUD`. |
+| `timeZone` | Fuso horário no formato IANA: `Australia/Perth` (WA), `Australia/Darwin` (NT), `Australia/Adelaide` (SA), `Australia/Brisbane` (QLD), `Australia/Sydney` (NSW e ACT), `Australia/Melbourne` (VIC) ou `Australia/Hobart` (TAS). O horário de verão é ajustado sozinho. |
+| `currency` | Moeda no formato ISO. Na Austrália, `AUD`. |
 | `members` | As pessoas da família. |
 
 Cada membro tem:

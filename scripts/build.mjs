@@ -6,8 +6,8 @@ const family=JSON.parse(await readFile('family.config.json','utf8'));
 const members=family.members??[];
 const fail=message=>{throw new Error('family.config.json: '+message);};
 if(typeof family.appName!=='string'||!family.appName.trim())fail('informe appName.');
-try{new Intl.DateTimeFormat('en-US',{timeZone:family.timeZone});}catch{fail('timeZone inválido. Use um nome como "America/Sao_Paulo".');}
-try{new Intl.NumberFormat('pt-BR',{style:'currency',currency:family.currency});}catch{fail('currency inválida. Use um código como "BRL".');}
+try{new Intl.DateTimeFormat('en-US',{timeZone:family.timeZone});}catch{fail('timeZone inválido. Use um nome como "Australia/Sydney".');}
+try{new Intl.NumberFormat('pt-BR',{style:'currency',currency:family.currency});}catch{fail('currency inválida. Use um código como "AUD".');}
 if(!Array.isArray(members)||!members.length)fail('informe ao menos um membro.');
 const ids=new Set(),names=new Set(['Família']);
 for(const m of members){

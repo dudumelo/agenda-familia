@@ -1,8 +1,8 @@
 {
   "appName": "Casa da Família",
   "place": "Sua cidade",
-  "timeZone": "America/Sao_Paulo",
-  "currency": "BRL",
+  "timeZone": "Australia/Sydney",
+  "currency": "AUD",
   "members": [
     { "id": "pessoa1", "name": "Pessoa 1", "email": "pessoa1@example.com", "login": true, "owner": true, "google": true, "aliases": [] },
     { "id": "pessoa2", "name": "Pessoa 2", "email": "pessoa2@example.com", "login": true, "google": true, "aliases": [] },
